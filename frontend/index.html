@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Recipe Finder 🍽️</title>
+  <meta name="description" content="Enter your ingredients and get an AI-generated recipe instantly using Groq AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+  <!-- Animated background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">
+          <span class="logo-icon">🍽️</span>
+          <span class="logo-text">RecipeAI</span>
+        </div>
+        <button id="savedRecipesBtn" class="saved-recipes-toggle" onclick="toggleSavedModal()">
+          ❤️ Saved (<span id="savedCount">0</span>)
+        </button>
+      </div>
+      <p class="tagline">Turn your ingredients into a delicious recipe instantly</p>
+    </header>
+
+    <!-- Input Card -->
+    <div class="card input-card">
+      <h1 class="card-title">What's in your kitchen?</h1>
+      <p class="card-subtitle">Type in the ingredients you have, separated by commas</p>
+
+      <div class="input-wrapper">
+        <span class="input-icon">🥕</span>
+        <input
+          id="ingredientsInput"
+          type="text"
+          class="ingredient-input"
+          placeholder="e.g. chicken, garlic, tomato, onion..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Suggestion chips -->
+      <div class="suggestions">
+        <span class="suggest-label">Try:</span>
+        <button class="chip" onclick="addChip('eggs, butter, flour, sugar')">🥚 Eggs & Butter</button>
+        <button class="chip" onclick="addChip('rice, soy sauce, egg, carrot')">🍚 Fried Rice</button>
+        <button class="chip" onclick="addChip('pasta, tomato, garlic, olive oil')">🍝 Pasta</button>
+        <button class="chip" onclick="addChip('chicken, lemon, garlic, herbs')">🍗 Chicken</button>
+      </div>
+
+      <!-- Dietary Preferences -->
+      <div class="dietary-section">
+        <span class="suggest-label">Dietary Preference:</span>
+        <div class="dietary-tags">
+          <button class="dietary-chip active" data-diet="" onclick="selectDiet(this, '')">Any Style</button>
+          <button class="dietary-chip" data-diet="Vegetarian" onclick="selectDiet(this, 'Vegetarian')">🌱 Vegetarian</button>
+          <button class="dietary-chip" data-diet="Quick (<15 mins)" onclick="selectDiet(this, 'Quick (<15 mins)')">⚡ Quick (<15m)</button>
+          <button class="dietary-chip" data-diet="High Protein" onclick="selectDiet(this, 'High Protein')">💪 High Protein</button>
+          <button class="dietary-chip" data-diet="Gluten-Free" onclick="selectDiet(this, 'Gluten-Free')">🌾 Gluten-Free</button>
+        </div>
+      </div>
+
+      <button id="generateBtn" class="generate-btn" onclick="generateRecipe()">
+        <span class="btn-icon">✨</span>
+        <span class="btn-text">Generate Recipe</span>
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingCard" class="card loading-card hidden">
+      <div class="loader-wrap">
+        <div class="spinner"></div>
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <p class="loading-text">AI Chef is cooking up your recipe...</p>
+      <p class="loading-sub">Crafting a unique culinary creation tailored for you</p>
+    </div>
+
+    <!-- Recipe Output Card -->
+    <div id="recipeCard" class="card recipe-card hidden">
+      <div class="recipe-header">
+        <div class="recipe-badge">
+          <span id="badgeTag">🤖 AI Generated</span>
+        </div>
+        <div class="action-buttons">
+          <button class="action-btn" id="saveBtn" onclick="saveCurrentRecipe()">❤️ Save</button>
+          <button class="action-btn" id="copyBtn" onclick="copyRecipe()">📋 Copy</button>
+          <button class="action-btn" id="printBtn" onclick="printRecipe()">🖨️ Print</button>
+        </div>
+      </div>
+      <div id="recipeContent" class="recipe-content"></div>
+      <div class="recipe-footer">
+        <span id="sourceTag" class="source-tag">⚡ AI Chef</span>
+        <button class="try-again-btn" onclick="tryAgain()">🔁 Try Another</button>
+      </div>
+    </div>
+
+    <!-- Saved Recipes Modal -->
+    <div id="savedModal" class="modal hidden">
+      <div class="modal-backdrop" onclick="toggleSavedModal()"></div>
+      <div class="modal-content card">
+        <div class="modal-header">
+          <h2>❤️ Saved Favorites</h2>
+          <button class="modal-close" onclick="toggleSavedModal()">✕</button>
+        </div>
+        <div id="savedList" class="saved-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Card -->
+    <div id="errorCard" class="card error-card hidden">
+      <div class="error-icon">⚠️</div>
+      <p class="error-title">Something went wrong</p>
+      <p id="errorMessage" class="error-message"></p>
+      <button class="try-again-btn" onclick="tryAgain()">Try Again</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

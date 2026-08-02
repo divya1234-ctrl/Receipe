@@ -1,0 +1,6 @@
+{
+  "name": "RecipeAI",
+  "description": "Turn your ingredients into a delicious recipe instantly with AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

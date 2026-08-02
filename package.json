@@ -1,0 +1,17 @@
+{
+  "name": "recipe-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node backend/server.js",
+    "build": "echo 'No build step required'",
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "@google/genai": "*",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "groq-sdk": "^0.37.0"
+  }
+}
